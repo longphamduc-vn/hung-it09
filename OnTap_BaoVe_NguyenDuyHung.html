@@ -955,6 +955,8 @@
       <button class="tab-btn" onclick="openTab(event, 'tab-dangnhap')">Nút Đăng nhập - frmDangNhap</button>
       <button class="tab-btn" onclick="openTab(event, 'tab-xoa')">Nút Xóa (Delete) - frmTaiKhoan</button>
       <button class="tab-btn" onclick="openTab(event, 'tab-tim')">Nút Tìm / Tải lại - frmTaiKhoan</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-nhapmoi')">Nút Nhập mới (F3) - frmTaiKhoan</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-dong')">Nút Đóng (Esc) - frmTaiKhoan</button>
       <button class="tab-btn" onclick="openTab(event, 'tab-doimk')">Nút Đổi mật khẩu - frmTaiKhoan</button>
     </div>
 
@@ -1046,6 +1048,38 @@
         <div class="flow-step">
           <span class="layer-tag">3. GUI</span>
           <div>Tạo <code>DataView</code> từ <code>_nguon.DefaultView</code>, lọc bằng <code>RowFilter = "TenDangNhap LIKE '%...%' OR HoTen LIKE '%...%'"</code> (có xử lý escape dấu nháy đơn) rồi gán cho <code>dgvTaiKhoan.DataSource</code>.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB NHẬP MỚI -->
+    <div id="tab-nhapmoi" class="tab-panel">
+      <div class="flow">
+        <div class="flow-step">
+          <span class="layer-tag">1. GUI</span>
+          <div><code>btnThemMoi_Click</code> gọi hàm <code>XoaTrang()</code> (<strong>chỉ chạy ở tầng GUI</strong>, không gọi BUS/DAL/SQL).</div>
+        </div>
+        <div class="flow-step">
+          <span class="layer-tag">2. GUI</span>
+          <div>Đặt lại biến cờ <code>_maDangSua = 0</code> (báo hiệu chế độ thêm mới), xóa trắng <code>txtTenDangNhap</code>, <code>txtHoTen</code>, <code>txtMatKhau</code>, mặc định <code>cboVaiTro = Giáo viên</code>, tích <code>chkTrangThai = true</code>.</div>
+        </div>
+        <div class="flow-step">
+          <span class="layer-tag">3. GUI</span>
+          <div>Mở khóa lại <code>txtTenDangNhap.ReadOnly = false</code> và <code>txtMatKhau.Enabled = true</code>, đổi nhãn nút sang <strong>Thêm mới (F2)</strong>, cập nhật <code>lblTrangThai = "Đang thêm tài khoản mới"</code> và <code>Focus()</code> vào ô Tên đăng nhập.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB ĐÓNG -->
+    <div id="tab-dong" class="tab-panel">
+      <div class="flow">
+        <div class="flow-step">
+          <span class="layer-tag">1. GUI</span>
+          <div><code>btnDong_Click</code> gọi <code>Close()</code> (<strong>chỉ chạy ở tầng GUI</strong>) để đóng form con <code>frmTaiKhoan</code>.</div>
+        </div>
+        <div class="flow-step">
+          <span class="layer-tag">2. GUI (frmChinh)</span>
+          <div>Sự kiện <code>form.FormClosed</code> đăng ký sẵn trong hàm <code>Mo&lt;T&gt;()</code> bên <code>frmChinh.cs</code> tự động gọi lại <code>NapSoLieu()</code> để cập nhật 5 thẻ thống kê tổng quan.</div>
         </div>
       </div>
     </div>
