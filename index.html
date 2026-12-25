@@ -742,6 +742,7 @@
       <a href="#muc3">3. Luồng Button</a>
       <a href="#muc4">4. Thêm trường FK</a>
       <a href="#muc5">5. Hình ảnh</a>
+      <a href="#muc6">6. Hỏi đáp nhanh</a>
       <button class="fs-btn" onclick="toggleFullscreen()">⛶ Toàn màn hình</button>
     </nav>
   </div>
@@ -954,6 +955,7 @@
       <button class="tab-btn" onclick="openTab(event, 'tab-dangnhap')">Nút Đăng nhập - frmDangNhap</button>
       <button class="tab-btn" onclick="openTab(event, 'tab-xoa')">Nút Xóa (Delete) - frmTaiKhoan</button>
       <button class="tab-btn" onclick="openTab(event, 'tab-tim')">Nút Tìm / Tải lại - frmTaiKhoan</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-doimk')">Nút Đổi mật khẩu - frmTaiKhoan</button>
     </div>
 
     <!-- TAB LƯU -->
@@ -1044,6 +1046,28 @@
         <div class="flow-step">
           <span class="layer-tag">3. GUI</span>
           <div>Tạo <code>DataView</code> từ <code>_nguon.DefaultView</code>, lọc bằng <code>RowFilter = "TenDangNhap LIKE '%...%' OR HoTen LIKE '%...%'"</code> (có xử lý escape dấu nháy đơn) rồi gán cho <code>dgvTaiKhoan.DataSource</code>.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB ĐỔI MẬT KHẨU -->
+    <div id="tab-doimk" class="tab-panel">
+      <div class="flow">
+        <div class="flow-step">
+          <span class="layer-tag">1. GUI</span>
+          <div><code>frmChinh.mnuDoiMatKhau_Click</code> tạo <code>new frmTaiKhoan()</code> với <code>ChiDoiMatKhau = true</code> rồi gọi <code>ShowDialog()</code>. Khi bấm <strong>Đổi mật khẩu (F2)</strong>, <code>btnLuu_Click</code> gọi <code>_bus.DoiMatKhau(PhienLamViec.GiaoVien.MaND, txtTenDangNhap.Text, txtHoTen.Text, txtMatKhau.Text)</code>.</div>
+        </div>
+        <div class="flow-step">
+          <span class="layer-tag bus">2. BUS</span>
+          <div><code>NguoiDungBUS.DoiMatKhau</code>: Kiểm tra mật khẩu cũ không rỗng, mật khẩu mới ≥ 6 ký tự, hai lần nhập mới giống nhau và mật khẩu mới phải khác mật khẩu hiện tại.</div>
+        </div>
+        <div class="flow-step">
+          <span class="layer-tag dal">3. DAL &amp; SQL</span>
+          <div><code>_dal.DoiMatKhau</code> gọi <code>sp_NguoiDung_DoiMatKhau</code>: kiểm tra đúng <code>MaND</code> và <code>MatKhauCu</code> (sai ném <code>THROW 51003</code>), sau đó <code>UPDATE NguoiDung SET MatKhau = @MatKhauMoi</code>.</div>
+        </div>
+        <div class="flow-step">
+          <span class="layer-tag">4. GUI</span>
+          <div>Báo "Đã đổi mật khẩu." và đóng hộp thoại (<code>Close()</code>).</div>
         </div>
       </div>
     </div>
@@ -1234,6 +1258,41 @@ MaMon = (cboMonHoc.SelectedValue == null || cboMonHoc.SelectedValue == DBNull.Va
       <div class="img-card" onclick="openLightbox(this)">
         <img src="15.IT09.064.N8_EHOU_nhom8_de8/Code/AnhChup/SoDo_CSDL.png" alt="Sơ đồ cơ sở dữ liệu" />
         <div class="img-cap">Sơ đồ cơ sở dữ liệu (10 bảng)<span>Xem bảng NguoiDung và liên kết sang MonHoc</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MỤC 6 -->
+  <section id="muc6">
+    <div class="sec-head">
+      <div class="sec-num">6</div>
+      <h2>Câu Hỏi Vấn Đáp Nhanh (Thầy Cô Hay Hỏi Xoáy)</h2>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>1. Tại sao kiểm tra kết nối SQL ngay trong <code>Program.cs</code>?</h4>
+        <p style="font-size:13.5px;color:#cbd5e1;margin:0;">Để báo lỗi rõ ràng ngay từ đầu bằng <code>Database.ThuKetNoi(out loi)</code> (chưa bật SQL Server, chưa chạy script, sai <code>App.config</code>), thay vì để người dùng đăng nhập rồi mới bị văng lỗi khó hiểu.</p>
+      </div>
+      <div class="card">
+        <h4>2. Tại sao đặt <code>txtTaiKhoan.Focus()</code> trong <code>OnShown()</code>?</h4>
+        <p style="font-size:13.5px;color:#cbd5e1;margin:0;">Trong sự kiện <code>Load</code> form chưa hiển thị nên <code>Focus()</code> không ăn, con trỏ sẽ rơi vào radio button đứng trước theo thứ tự Tab. Đặt ở <code>OnShown()</code> thì người dùng gõ tên đăng nhập được ngay.</p>
+      </div>
+      <div class="card">
+        <h4>3. Tại sao bắt phím tắt <code>F2</code> ở <code>ProcessCmdKey()</code>?</h4>
+        <p style="font-size:13.5px;color:#cbd5e1;margin:0;">Vì khi con trỏ đang đứng trên lưới, <code>DataGridView</code> tự giành phím <code>F2</code> để vào chế độ sửa ô trước khi <code>KeyPreview</code> / <code>KeyDown</code> kịp nhận. <code>ProcessCmdKey()</code> chạy sớm hơn nên bắt được phím ổn định.</p>
+      </div>
+      <div class="card">
+        <h4>4. Lớp <code>PhienLamViec</code> dùng để làm gì?</h4>
+        <p style="font-size:13.5px;color:#cbd5e1;margin:0;">Là lớp tĩnh (<code>static class</code> trong <code>NguoiDungBUS.cs</code>) lưu thông tin Giáo viên hoặc Học sinh đang đăng nhập xuyên suốt phiên làm việc, dùng để phân quyền (<code>PhienLamViec.LaQuanTri</code>) và xác định ai đang đổi mật khẩu / xóa tài khoản.</p>
+      </div>
+      <div class="card">
+        <h4>5. Chống xóa/khóa tài khoản Quản trị cuối cùng ở đâu?</h4>
+        <p style="font-size:13.5px;color:#cbd5e1;margin:0;">Ở tầng <strong>SQL Server</strong>: trong cả <code>sp_NguoiDung_Sua</code> (<code>THROW 51002</code>) và <code>sp_NguoiDung_Xoa</code> (<code>THROW 51005</code>). Còn ở <strong>BUS</strong> (<code>NguoiDungBUS.Xoa</code>) chặn thêm việc tự xóa chính tài khoản đang đăng nhập.</p>
+      </div>
+      <div class="card">
+        <h4>6. Tại sao khi sửa tài khoản lại khóa <code>TenDangNhap</code> &amp; <code>MatKhau</code>?</h4>
+        <p style="font-size:13.5px;color:#cbd5e1;margin:0;"><code>TenDangNhap</code> là khóa duy nhất định danh tài khoản nên không cho sửa tùy tiện; <code>MatKhau</code> tách riêng sang chức năng <strong>Đổi mật khẩu</strong> (bắt buộc nhập mật khẩu cũ) để đảm bảo an toàn.</p>
       </div>
     </div>
   </section>
