@@ -823,6 +823,76 @@
         </ul>
       </div>
     </div>
+
+    <h3>Tổng Quát Biểu Đồ Use Case Hệ Thống (STT 2 — Nguyễn Duy Hùng)</h3>
+    <div class="demo-card">
+      <div>
+        <span class="demo-badge">2 Tác nhân · 11 Use Case</span>
+        <h3>Hệ thống quản lý thi trắc nghiệm</h3>
+        <div class="speak-box">
+          <div class="speak-label">Lời thoại giới thiệu Use Case tổng quát</div>
+          "Ở phần phân tích thiết kế (STT 2), em xây dựng biểu đồ Use Case tổng quát gồm <strong>2 tác nhân chính</strong> và <strong>11 Use Case</strong>:<br>
+          • <strong>Giáo viên (9 Use Case — màu xanh dương)</strong>: <em>Đăng nhập hệ thống</em>, <em>Quản lý tài khoản</em> (riêng Quản trị), <em>Quản lý lớp và học sinh</em>, <em>Quản lý môn học</em>, <em>Quản lý ngân hàng câu hỏi</em>, <em>Quản lý phương án trả lời</em>, <em>Quản lý đề thi</em>, <em>Tra cứu - thống kê kết quả</em> và <em>In báo cáo Crystal Report</em>.<br>
+          • <strong>Học sinh (2 Use Case — màu xanh lá)</strong>: <em>Làm bài thi trắc nghiệm</em> và <em>Xem điểm sau khi nộp bài</em>.<br>
+          Trong đó, em trực tiếp lập trình 2 Use Case đầu tiên là <strong>Đăng nhập hệ thống</strong> (dùng chung cho cả Giáo viên và Học sinh) và <strong>Quản lý tài khoản</strong> (kèm đổi mật khẩu và phân quyền)."
+        </div>
+        <ul class="demo-tech">
+          <li><strong>Actor Giáo viên / Quản trị:</strong> toàn quyền quản lý dữ liệu, đề thi, tra cứu điểm và in báo cáo; riêng <em>Quản lý tài khoản</em> chỉ mở cho vai trò <code>Quản trị</code>.</li>
+          <li><strong>Actor Học sinh:</strong> đăng nhập bằng mã số học sinh (<code>MaSoHS</code>) → vào thẳng <em>Làm bài thi trắc nghiệm</em> (đề sinh ngẫu nhiên nhiều đáp án đúng) → <em>Xem điểm sau khi nộp bài</em>.</li>
+        </ul>
+      </div>
+      <div class="demo-img-box" onclick="openLightboxImg(this)">
+        <img src="15.IT09.064.N8_EHOU_nhom8_de8/Code/AnhChup/SoDo_UseCase.png" alt="Biểu đồ Use Case tổng quát" style="max-height:380px;" />
+        <div class="demo-img-cap">Bấm để phóng to · Biểu đồ Use Case tổng quát (2 Actor, 11 Use Case)</div>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:130px;">Tác nhân</th>
+          <th>Các Use Case</th>
+          <th style="width:170px;">Thành viên phụ trách</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td><strong>Giáo viên</strong></td>
+          <td>1. Đăng nhập hệ thống &nbsp;·&nbsp; 2. Quản lý tài khoản</td>
+          <td><strong>Nguyễn Duy Hùng</strong></td>
+        </tr>
+        <tr>
+          <td>Giáo viên</td>
+          <td>3. Quản lý lớp và học sinh &nbsp;·&nbsp; 4. Quản lý môn học</td>
+          <td>Nghiêm Thế Hưng</td>
+        </tr>
+        <tr>
+          <td>Giáo viên</td>
+          <td>5. Quản lý ngân hàng câu hỏi &nbsp;·&nbsp; 7. Quản lý đề thi</td>
+          <td>Nguyễn Thế Hùng</td>
+        </tr>
+        <tr>
+          <td>Giáo viên</td>
+          <td>6. Quản lý phương án trả lời</td>
+          <td>Tạ Gia Hưng</td>
+        </tr>
+        <tr>
+          <td>Giáo viên</td>
+          <td>8. Tra cứu, thống kê kết quả &nbsp;·&nbsp; 9. In báo cáo Crystal Report</td>
+          <td>Đào Trọng Hướng</td>
+        </tr>
+        <tr>
+          <td><strong>Học sinh</strong></td>
+          <td>10. Làm bài thi trắc nghiệm</td>
+          <td>Tạ Gia Hưng</td>
+        </tr>
+        <tr>
+          <td><strong>Học sinh</strong></td>
+          <td>11. Xem điểm sau khi nộp bài</td>
+          <td>Đào Trọng Hướng</td>
+        </tr>
+      </tbody>
+    </table>
   </section>
 
   <!-- MỤC 2 -->
