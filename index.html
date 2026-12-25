@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Bảo Vệ Đề 08 - Nguyễn Duy Hùng</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --code-bg: #0b1220;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 12px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: 0.15s;
+    }
+    nav a:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    /* Layout */
+    main {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 24px 28px 64px;
+      display: grid;
+      gap: 28px;
+    }
+    .fs-btn {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fs-btn:hover { opacity: 0.9; }
+
+    .hero {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      display: grid;
+      gap: 12px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 26px;
+      color: #fff;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+    }
+    .quick-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+    .pill strong { color: var(--accent); }
+
+    /* Sections */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 26px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #082f49;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      color: var(--accent);
+    }
+
+    /* Speech box */
+    .speak-box {
+      background: rgba(34, 197, 94, 0.08);
+      border-left: 4px solid var(--accent-2);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+    .speak-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-2);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .warn-box {
+      background: rgba(245, 158, 11, 0.09);
+      border-left: 4px solid var(--warn);
+      border-radius: 0 10px 10px 0;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+    tr.highlight {
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    /* Grid cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .card h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: #fff;
+    }
+    .card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    .card li { margin-bottom: 4px; }
+
+    /* Tabs for button flows */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13.5px;
+      transition: 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Flow steps */
+    .flow {
+      display: grid;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .flow-step {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      align-items: start;
+    }
+    .layer-tag {
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .layer-tag.bus { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border-color: rgba(168, 85, 247, 0.35); }
+    .layer-tag.dal { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+    .layer-tag.sql { background: rgba(34, 197, 94, 0.16); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
+
+    /* Code blocks */
+    .code-wrap {
+      position: relative;
+      margin: 10px 0 16px;
+    }
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #162032;
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .copy-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+    pre {
+      margin: 0;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 0 0 10px 10px;
+      padding: 14px;
+      overflow-x: auto;
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    code {
+      font-family: Consolas, "Cascadia Code", monospace;
+      background: rgba(15, 23, 42, 0.7);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: #7dd3fc;
+      font-size: 0.92em;
+    }
+    pre code { background: none; padding: 0; color: inherit; }
+
+    /* Checklist */
+    .checklist {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chk-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .chk-item input { width: 16px; height: 16px; accent-color: var(--accent-2); }
+
+    /* Detailed Demo Walkthrough */
+    .demo-list {
+      display: grid;
+      gap: 18px;
+      margin-top: 14px;
+    }
+    .demo-card {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      align-items: start;
+    }
+    .demo-card.no-img {
+      grid-template-columns: 1fr;
+    }
+    .demo-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .demo-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: #fff;
+    }
+    .demo-meta {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      margin: 6px 0;
+    }
+    .demo-meta strong { color: var(--accent); }
+    .demo-tech {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+    .demo-tech li { margin-bottom: 4px; }
+    .demo-img-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0b1220;
+      cursor: zoom-in;
+      transition: border-color 0.15s;
+    }
+    .demo-img-box:hover { border-color: var(--accent); }
+    .demo-img-box img {
+      width: 100%;
+      display: block;
+      object-fit: contain;
+      max-height: 280px;
+      background: #0b1220;
+    }
+    .demo-img-cap {
+      padding: 7px 10px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    @media (max-width: 820px) {
+      .demo-card { grid-template-columns: 1fr; }
+    }
+
+    /* Gallery & Lightbox */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .img-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .img-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .img-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      background: #0b1220;
+    }
+    .img-cap {
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+      border-top: 1px solid var(--border);
+    }
+    .img-cap span {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.97);
+      backdrop-filter: blur(4px);
+      padding: 58px 20px 20px;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-body {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 18px;
+      align-items: center;
+    }
+    .lightbox-body.no-notes {
+      grid-template-columns: 1fr;
+    }
+    .lightbox-media {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+    }
+    .lightbox img {
+      max-width: 100%;
+      max-height: calc(100vh - 110px);
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+    .lightbox-cap {
+      color: #cbd5e1;
+      margin-top: 8px;
+      font-size: 13.5px;
+      text-align: center;
+    }
+    .lightbox-notes {
+      height: calc(100vh - 82px);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+    .lightbox-notes h3 {
+      margin: 6px 0 10px;
+      color: #fff;
+      font-size: 18px;
+    }
+    .lightbox-notes .speak-box {
+      font-size: 14.5px;
+      margin: 12px 0;
+    }
+    .lightbox-notes .demo-tech {
+      font-size: 13.5px;
+    }
+    .lightbox-actions {
+      position: fixed;
+      top: 12px;
+      right: 20px;
+      left: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      z-index: 101;
+    }
+    .lightbox-nav {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .lightbox-nav-btn {
+      background: var(--surface);
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      height: 36px;
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lightbox-nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .lightbox-counter {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 0 4px;
+    }
+    .lightbox-right-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .lightbox-close {
+      background: var(--surface);
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 36px;
+      height: 36px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .lightbox-fs {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      border-radius: 999px;
+      height: 36px;
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media (max-width: 980px) {
+      .lightbox-body {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+      }
+      .lightbox-notes {
+        height: auto;
+        max-height: 38vh;
+      }
+      .lightbox img {
+        max-height: 48vh;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body { font-size: 15px; }
+      .nav-wrap { padding: 10px 14px; gap: 8px; }
+      .brand { width: 100%; justify-content: space-between; font-size: 14px; gap: 6px; }
+      .badge { font-size: 11px; padding: 2px 8px; white-space: nowrap; }
+      nav {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
+        gap: 6px;
+        scrollbar-width: none;
+      }
+      nav::-webkit-scrollbar { display: none; }
+      nav a, .fs-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+        font-size: 13px;
+        padding: 8px 12px;
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+      }
+      main { padding: 14px 12px 48px; gap: 16px; }
+      .hero { padding: 18px 16px; border-radius: 14px; }
+      .hero h1 { font-size: 20px; line-height: 1.3; }
+      .quick-info { gap: 8px; }
+      .pill { width: 100%; font-size: 13px; }
+      section { padding: 16px 14px; border-radius: 14px; }
+      .sec-head { gap: 10px; margin-bottom: 12px; }
+      .sec-num { width: 28px; height: 28px; font-size: 14px; }
+      .sec-head h2 { font-size: 17px; line-height: 1.35; }
+      table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        font-size: 13px;
+      }
+      th, td { padding: 8px 10px; white-space: nowrap; }
+      td:nth-child(2) { white-space: normal; min-width: 180px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+      }
+      .tabs::-webkit-scrollbar { display: none; }
+      .tab-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+      .flow-step { grid-template-columns: 1fr; gap: 8px; padding: 12px; }
+      .layer-tag { justify-self: start; }
+      .demo-card { padding: 12px; gap: 12px; }
+      .demo-card h3 { font-size: 16px; }
+      .speak-box { padding: 12px 13px; font-size: 14px; }
+      .gallery { grid-template-columns: 1fr; gap: 12px; }
+      .img-card img { height: 210px; }
+      .code-head { font-size: 12px; padding: 8px 10px; }
+      .copy-btn { padding: 5px 12px; font-size: 12px; min-height: 32px; }
+      pre { font-size: 12px; padding: 12px; }
+      /* Lightbox mobile stack */
+      .lightbox { padding: 58px 10px 12px; }
+      .lightbox-actions { left: 10px; right: 10px; top: 10px; }
+      .lightbox-nav-btn { height: 38px; padding: 0 11px; font-size: 12.5px; }
+      .lightbox-fs { height: 38px; padding: 0 10px; font-size: 12px; }
+      .lightbox-close { width: 38px; height: 38px; }
+      .lightbox-body {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        overflow-y: auto;
+      }
+      .lightbox-media {
+        height: auto;
+        flex-shrink: 0;
+        width: 100%;
+      }
+      .lightbox img { max-height: 38vh; }
+      .lightbox-cap { font-size: 12.5px; }
+      .lightbox-notes {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        flex: 1;
+        padding: 14px;
+        font-size: 14px;
+      }
+      .lightbox-notes h3 { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand">
+      <span>IT09 - Đề 08: Quản Lý Thi Trắc Nghiệm</span>
+      <span class="badge">Phần: Nguyễn Duy Hùng</span>
+    </div>
+    <nav>
+      <a href="#muc1">1. Phân công</a>
+      <a href="#muc2">2. Demo chương trình</a>
+      <a href="#muc3">3. Luồng Button</a>
+      <a href="#muc4">4. Thêm trường FK</a>
+      <a href="#muc5">5. Hình ảnh</a>
+      <button class="fs-btn" onclick="toggleFullscreen()">⛶ Toàn màn hình</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Tài liệu Ôn Tập &amp; Bảo Vệ Đồ Án — Nguyễn Duy Hùng</h1>
+    <p>Nhóm 8 · Lớp IT09.064.N8 · EHOU · Hệ thống Quản lý Thi Trắc Nghiệm Nhiều Phương Án</p>
+    <div class="quick-info">
+      <div class="pill"><strong>Tài khoản Admin:</strong> <code>admin</code> / <code>admin123</code></div>
+      <div class="pill"><strong>CSDL:</strong> <code>QuanLyThiTracNghiem_N8</code></div>
+      <div class="pill"><strong>Bảng phụ trách:</strong> <code>NguoiDung</code></div>
+      <div class="pill"><strong>Phím tắt chính:</strong> <code>Ctrl+U</code> (Tài khoản), <code>F2</code> (Lưu), <code>F3</code> (Mới), <code>Delete</code> (Xóa)</div>
+    </div>
+  </div>
+
+  <!-- MỤC 1 -->
+  <section id="muc1">
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <h2>Mở Bảng Phân Công Nhiệm Vụ &amp; Nói Phần Mình Làm</h2>
+    </div>
+
+    <p>Mở file <code>IT09 - BẢNG PHÂN CÔNG NHIỆM VỤ - ĐỀ 08.docx</code> và chỉ vào 2 dòng của <strong>Nguyễn Duy Hùng</strong>:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:60px;">STT</th>
+          <th>Nội dung phân công</th>
+          <th style="width:170px;">Người thực hiện</th>
+          <th style="width:180px;">Thời gian</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td><strong>2</strong></td>
+          <td>Xây dựng sơ đồ phân cấp chức năng và biểu đồ usecase tổng quát của hệ thống</td>
+          <td><strong>Nguyễn Duy Hùng</strong></td>
+          <td>19/08/2026 – 22/08/2026</td>
+        </tr>
+        <tr class="highlight">
+          <td><strong>6</strong></td>
+          <td><strong>Xây dựng chức năng: Đăng nhập và quản lý tài khoản</strong></td>
+          <td><strong>Nguyễn Duy Hùng</strong></td>
+          <td>28/08/2026 – 11/09/2026</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="speak-box">
+      <div class="speak-label">Lời thoại mẫu cần nói</div>
+      "Em là <strong>Nguyễn Duy Hùng</strong>. Theo bảng phân công nhiệm vụ, em phụ trách 2 phần chính:<br>
+      1. <strong>Phân tích thiết kế (STT 2)</strong>: Xây dựng sơ đồ phân cấp chức năng và biểu đồ Use Case tổng quát.<br>
+      2. <strong>Lập trình chức năng (STT 6)</strong>: Xây dựng chức năng <strong>Đăng nhập</strong> (<code>frmDangNhap</code>), <strong>Màn hình chính phân quyền</strong> (<code>frmChinh</code>) và <strong>Quản lý tài khoản / Đổi mật khẩu</strong> (<code>frmTaiKhoan</code>), đi qua đủ 3 tầng <code>GUI → NguoiDungBUS → NguoiDungDAL → SQL Server (bảng NguoiDung)</code>."
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>File Code Phụ Trách (C#)</h4>
+        <ul>
+          <li><code>GUI/frmDangNhap.cs</code> — Đăng nhập chung GV &amp; HS</li>
+          <li><code>GUI/frmChinh.cs</code> — Màn hình chính MDI &amp; phân quyền</li>
+          <li><code>GUI/frmTaiKhoan.cs</code> — CRUD tài khoản &amp; Đổi mật khẩu</li>
+          <li><code>BUS/NguoiDungBUS.cs</code> — Validate + lớp <code>PhienLamViec</code></li>
+          <li><code>DAL/NguoiDungDAL.cs</code> &amp; <code>DTO/NguoiDungDTO.cs</code></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Thành Phần CSDL Phụ Trách (SQL)</h4>
+        <ul>
+          <li>Bảng <code>NguoiDung</code> (MaND, TenDangNhap, MatKhau, HoTen, VaiTro, TrangThai)</li>
+          <li><code>sp_NguoiDung_DangNhap</code></li>
+          <li><code>sp_NguoiDung_DanhSach</code></li>
+          <li><code>sp_NguoiDung_Them</code> / <code>sp_NguoiDung_Sua</code></li>
+          <li><code>sp_NguoiDung_DoiMatKhau</code> / <code>sp_NguoiDung_Xoa</code></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- MỤC 2 -->
+  <section id="muc2">
+    <div class="sec-head">
+      <div class="sec-num">2</div>
+      <h2>Chạy Chương Trình, Vào Chức Năng Của Mình &amp; Giới Thiệu Chi Tiết</h2>
+    </div>
+
+    <div class="warn-box">
+      <strong>Kiểm tra nhanh trước khi lên demo:</strong> SQL Server Express đang chạy, đã có DB <code>QuanLyThiTracNghiem_N8</code>, file <code>App.config</code> đã đúng <code>Data Source=.\SQLEXPRESS</code>. Bấm <strong>F5</strong> trong Visual Studio (hoặc chạy trực tiếp <code>bin\Debug\QuanLyThiTracNghiem.exe</code>).
+    </div>
+
+    <div class="demo-list">
+      <!-- BƯỚC 1 -->
+      <div class="demo-card no-img">
+        <div>
+          <span class="demo-badge">Bước 1 · Khởi động</span>
+          <h3>Kiểm tra kết nối CSDL trong <code>Program.cs</code></h3>
+          <div class="demo-meta"><strong>Thao tác:</strong> Mở <code>QuanLyThiTracNghiem.sln</code> → nhấn <strong>F5</strong> để chạy ứng dụng.</div>
+          <div class="speak-box">
+            <div class="speak-label">Lời thoại giới thiệu</div>
+            "Khi chương trình khởi động, <code>Program.cs</code> gọi <code>Database.ThuKetNoi(out loi)</code> để kiểm tra kết nối tới SQL Server <code>QuanLyThiTracNghiem_N8</code> ngay từ đầu. Nếu lỗi sẽ báo rõ nguyên nhân (chưa bật SQL Server, chưa chạy script hay sai <code>App.config</code>) thay vì để người dùng vào trong mới gặp lỗi."
+          </div>
+          <ul class="demo-tech">
+            <li>Kết nối thành công mới mở <code>frmDangNhap</code> bằng <code>ShowDialog()</code>.</li>
+            <li>Dựa vào <code>PhienLamViec.HocSinh != null</code> để rẽ nhánh vào <code>frmLamBai</code> (Học sinh) hoặc <code>frmChinh</code> (Giáo viên / Quản trị).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- BƯỚC 2 -->
+      <div class="demo-card">
+        <div>
+          <span class="demo-badge">Bước 2 · frmDangNhap</span>
+          <h3>Màn hình Đăng nhập dùng chung (Giáo viên &amp; Học sinh)</h3>
+          <div class="demo-meta"><strong>Thao tác:</strong> Giữ radio <strong>Giáo viên</strong> → nhập <code>admin</code> / <code>admin123</code> → nhấn <strong>Enter</strong> hoặc bấm <strong>Đăng nhập</strong>.</div>
+          <div class="speak-box">
+            <div class="speak-label">Lời thoại giới thiệu</div>
+            "Đây là chức năng số 1 của em. Em thiết kế <strong>1 form đăng nhập dùng chung cho cả Giáo viên và Học sinh</strong> để học sinh trong phòng thi không chọn nhầm chương trình. Khi đổi radio sẽ tự đổi nhãn (<code>Tên đăng nhập</code> / <code>Mã số học sinh</code>), xóa trắng ô nhập và focus lại. Nếu đăng nhập sai quá <strong>5 lần liên tiếp</strong>, chương trình tự khóa và đóng lại."
+          </div>
+          <ul class="demo-tech">
+            <li><code>OnShown()</code> đặt con trỏ vào <code>txtTaiKhoan</code> (đặt ở <code>Load</code> sẽ không ăn do form chưa hiện).</li>
+            <li>Hằng số <code>SoLanSaiToiDa = 5</code> chống dò mật khẩu.</li>
+            <li>Đăng nhập đúng sẽ lưu đối tượng vào lớp tĩnh <code>PhienLamViec.GiaoVien</code> (trong <code>NguoiDungBUS.cs</code>).</li>
+          </ul>
+        </div>
+        <div class="demo-img-box" onclick="openLightboxImg(this)">
+          <img src="15.IT09.064.N8_EHOU_nhom8_de8/Code/AnhChup/Hung_01_DangNhap.png" alt="Màn hình đăng nhập" />
+          <div class="demo-img-cap">Bấm để phóng to · frmDangNhap (admin / admin123)</div>
+        </div>
+      </div>
+
+      <!-- BƯỚC 3 -->
+      <div class="demo-card">
+        <div>
+          <span class="demo-badge">Bước 3 · frmChinh</span>
+          <h3>Màn hình chính MDI &amp; Phân quyền theo vai trò</h3>
+          <div class="demo-meta"><strong>Thao tác:</strong> Chỉ vào thanh trạng thái góc dưới trái và menu <strong>Hệ thống → Quản lý tài khoản</strong> (phím tắt <code>Ctrl+U</code>).</div>
+          <div class="speak-box">
+            <div class="speak-label">Lời thoại giới thiệu</div>
+            "Sau khi đăng nhập, màn hình chính <code>frmChinh</code> dạng <strong>MDI</strong> hiển thị họ tên và vai trò người dùng đang đăng nhập ở góc dưới. Hệ thống có <strong>phân quyền rõ ràng</strong>: chỉ tài khoản <code>Quản trị</code> mới mở được menu <strong>Quản lý tài khoản</strong> (<code>mnuTaiKhoan.Enabled = PhienLamViec.LaQuanTri</code>). Nếu đăng nhập bằng tài khoản Giáo viên thường (ví dụ <code>hung / 123456</code>), menu này sẽ bị khóa mờ."
+          </div>
+          <ul class="demo-tech">
+            <li>Hàm generic <code>Mo&lt;T&gt;()</code> kiểm tra <code>MdiChildren</code>: form con nào đã mở thì <code>Activate()</code> lại, không mở trùng 2 bản.</li>
+            <li>Khi đóng form con (<code>FormClosed</code>) tự gọi <code>NapSoLieu()</code> để cập nhật lại 5 thẻ thống kê tổng quan.</li>
+          </ul>
+        </div>
+        <div class="demo-img-box" onclick="openLightboxImg(this)">
+          <img src="15.IT09.064.N8_EHOU_nhom8_de8/Code/AnhChup/Hung_02_ManHinhChinh.png" alt="Màn hình chính MDI" />
+          <div class="demo-img-cap">Bấm để phóng to · frmChinh (Nguyễn Duy Hùng - Quản trị)</div>
+        </div>
+      </div>
+
+      <!-- BƯỚC 4 -->
+      <div class="demo-card">
+        <div>
+          <span class="demo-badge">Bước 4 · frmTaiKhoan (Xem / Tìm / Sửa)</span>
+          <h3>Quản lý tài khoản — Danh sách, Tìm kiếm &amp; Cập nhật</h3>
+          <div class="demo-meta"><strong>Thao tác:</strong> Nhấn <code>Ctrl+U</code> để mở <code>frmTaiKhoan</code> → thử gõ từ khóa vào ô tìm kiếm + <strong>Enter</strong> → click chọn 1 dòng trên lưới.</div>
+          <div class="speak-box">
+            <div class="speak-label">Lời thoại giới thiệu</div>
+            "Đây là form Quản lý tài khoản hiển thị 5 tài khoản từ bảng <code>NguoiDung</code>. Khi chọn 1 dòng trên lưới, dữ liệu tự đổ xuống khung chi tiết bên dưới và chuyển nút sang <strong>Cập nhật (F2)</strong>. Khi sửa sẽ khóa ô <code>Tên đăng nhập</code> (ReadOnly) và tắt ô <code>Mật khẩu</code> để đảm bảo an toàn; muốn đổi mật khẩu phải dùng chức năng Đổi mật khẩu riêng."
+          </div>
+          <ul class="demo-tech">
+            <li>Tìm kiếm tức thời bằng <code>DataView.RowFilter</code> trên <code>TenDangNhap</code> và <code>HoTen</code> (có escape dấu nháy đơn <code>Replace("'", "''")</code>).</li>
+            <li>Bắt phím tắt ở <code>ProcessCmdKey()</code> thay vì <code>KeyDown</code> vì <code>DataGridView</code> tự giành phím <code>F2</code> để sửa ô trước khi <code>KeyPreview</code> kịp nhận.</li>
+          </ul>
+        </div>
+        <div class="demo-img-box" onclick="openLightboxImg(this)">
+          <img src="15.IT09.064.N8_EHOU_nhom8_de8/Code/AnhChup/Hung_03_QuanLyTaiKhoan.png" alt="Form Quản lý tài khoản" />
+          <div class="demo-img-cap">Bấm để phóng to · frmTaiKhoan (Chế độ xem / sửa)</div>
+        </div>
+      </div>
+
+      <!-- BƯỚC 5 -->
+      <div class="demo-card">
+        <div>
+          <span class="demo-badge">Bước 5 · frmTaiKhoan (Thêm mới / Xóa / Đổi MK)</span>
+          <h3>Chế độ Thêm mới (F3 → F2) &amp; Đổi mật khẩu</h3>
+          <div class="demo-meta"><strong>Thao tác:</strong> Nhấn <strong>F3</strong> (Nhập mới) → gõ thử thông tin tài khoản mới → nhấn <strong>F2</strong> để lưu (hoặc nhấn <strong>Delete</strong> để xóa dòng đang chọn, <strong>Esc</strong> để đóng).</div>
+          <div class="speak-box">
+            <div class="speak-label">Lời thoại giới thiệu</div>
+            "Khi nhấn <code>F3</code>, biến cờ <code>_maDangSua</code> về <code>0</code>, các ô nhập được xóa trắng, mở lại ô <code>Tên đăng nhập</code> và <code>Mật khẩu</code>, nút đổi thành <strong>Thêm mới (F2)</strong>. Trong tầng SQL có ràng buộc bảo vệ: <strong>không cho trùng tên đăng nhập</strong>, <strong>không cho tự xóa chính mình</strong> và <strong>không cho xóa/tắt quyền Quản trị cuối cùng</strong>. Ngoài ra em tái sử dụng chính form này với cờ <code>ChiDoiMatKhau = true</code> để làm hộp thoại <strong>Đổi mật khẩu</strong> mà không cần viết thêm form mới."
+          </div>
+          <ul class="demo-tech">
+            <li>Phím tắt đầy đủ: <code>F2</code> Lưu · <code>F3</code> Nhập mới · <code>F5</code> Tải lại · <code>Delete</code> Xóa · <code>Esc</code> Đóng.</li>
+            <li>Bắt lỗi tách bạch: <code>ArgumentException</code> (lỗi nghiệp vụ từ BUS) và <code>SqlException</code> (lỗi từ SQL Server).</li>
+          </ul>
+        </div>
+        <div class="demo-img-box" onclick="openLightboxImg(this)">
+          <img src="15.IT09.064.N8_EHOU_nhom8_de8/Code/AnhChup/Hung_04_ThemTaiKhoan.png" alt="Thêm mới tài khoản" />
+          <div class="demo-img-cap">Bấm để phóng to · frmTaiKhoan (Chế độ Thêm mới F3)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MỤC 3 -->
+  <section id="muc3">
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <h2>Trả Lời Khi Bị Hỏi Random Luồng Chạy Của 1 Button</h2>
+    </div>
+
+    <p><strong>Công thức trả lời 3 lớp:</strong> <code>GUI (bắt sự kiện Click) → BUS (kiểm tra nghiệp vụ) → DAL (gọi Stored Procedure) → SQL Server → cập nhật lại GUI</code>.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab(event, 'tab-luu')">Nút Lưu (F2) - frmTaiKhoan</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-dangnhap')">Nút Đăng nhập - frmDangNhap</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-xoa')">Nút Xóa (Delete) - frmTaiKhoan</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-tim')">Nút Tìm / Tải lại - frmTaiKhoan</button>
+    </div>
+
+    <!-- TAB LƯU -->
+    <div id="tab-luu" class="tab-panel active">
+      <div class="flow">
+        <div class="flow-step">
+          <span class="layer-tag">1. GUI</span>
+          <div><code>btnLuu_Click</code> (trong <code>frmTaiKhoan.cs</code>): Kiểm tra nếu <code>ChiDoiMatKhau == true</code> thì gọi <code>_bus.DoiMatKhau(...)</code>. Nếu không, gom dữ liệu từ các ô nhập vào đối tượng <code>NguoiDungDTO</code>. Dựa vào biến <code>_maDangSua</code>: nếu <code>== 0</code> gọi <code>_bus.Them(nd)</code>, ngược lại gọi <code>_bus.Sua(nd)</code>.</div>
+        </div>
+        <div class="flow-step">
+          <span class="layer-tag bus">2. BUS</span>
+          <div><code>NguoiDungBUS.Them / Sua</code>: Gọi <code>KiemTra(nd, laThemMoi)</code> kiểm tra: Họ tên ≥ 2 ký tự, Vai trò phải là <code>Quản trị</code> hoặc <code>Giáo viên</code>; nếu thêm mới thì Tên đăng nhập ≥ 3 ký tự (không dấu cách), Mật khẩu ≥ 6 ký tự. Sai thì ném <code>ArgumentException</code>.</div>
+        </div>
+        <div class="flow-step">
+          <span class="layer-tag dal">3. DAL</span>
+          <div><code>NguoiDungDAL.Them / Sua</code>: Gọi <code>_db.ExecuteScalarOut("sp_NguoiDung_Them", "@MaMoi", ...)</code> khi thêm mới (nhận lại mã mới sinh), hoặc <code>_db.ExecuteNonQuery("sp_NguoiDung_Sua", ...)</code> khi sửa.</div>
+        </div>
+        <div class="flow-step">
+          <span class="layer-tag sql">4. SQL</span>
+          <div><code>sp_NguoiDung_Them</code> kiểm tra trùng <code>TenDangNhap</code> rồi <code>INSERT</code>. <code>sp_NguoiDung_Sua</code> kiểm tra tồn tại và <strong>không cho phép hạ quyền / khóa tài khoản Quản trị cuối cùng</strong> rồi <code>UPDATE</code>.</div>
+        </div>
+        <div class="flow-step">
+          <span class="layer-tag">5. GUI</span>
+          <div>Gọi <code>NapLuoi()</code> tải lại DataGridView, <code>XoaTrang()</code> (nếu thêm mới) và hiện thông báo thành công. Lỗi nghiệp vụ bắt ở <code>ArgumentException</code>, lỗi CSDL bắt ở <code>SqlException</code>.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB ĐĂNG NHẬP -->
+    <div id="tab-dangnhap" class="tab-panel">
+      <div class="flow">
+        <div class="flow-step">
+          <span class="layer-tag">1. GUI</span>
+          <div><code>btnDangNhap_Click</code> (trong <code>frmDangNhap.cs</code>): Kiểm tra <code>rdoGiaoVien.Checked</code> để gọi <code>DangNhapGiaoVien()</code> hoặc <code>DangNhapHocSinh()</code>.</div>
+        </div>
+        <div class="flow-step">
+          <span class="layer-tag bus">2. BUS</span>
+          <div><code>NguoiDungBUS.DangNhap</code>: Kiểm tra tên đăng nhập và mật khẩu không được rỗng, gọi <code>_dal.DangNhap(...)</code>.</div>
+        </div>
+        <div class="flow-step">
+          <span class="layer-tag dal">3. DAL</span>
+          <div><code>NguoiDungDAL.DangNhap</code>: Gọi <code>_db.ExecuteQueryRow("sp_NguoiDung_DangNhap", @TenDangNhap, @MatKhau)</code>.</div>
+        </div>
+        <div class="flow-step">
+          <span class="layer-tag sql">4. SQL</span>
+          <div><code>sp_NguoiDung_DangNhap</code> lọc đúng <code>TenDangNhap</code>, <code>MatKhau</code> và <code>TrangThai = 1</code>.</div>
+        </div>
+        <div class="flow-step">
+          <span class="layer-tag">5. GUI</span>
+          <div>Nếu trả về <code>null</code> → gọi <code>SaiTaiKhoan()</code> (tăng <code>_soLanSai</code>, quá 5 lần thì thoát). Nếu hợp lệ → lưu vào <code>PhienLamViec.GiaoVien</code>, gán <code>DialogResult = DialogResult.OK</code> để <code>Program.cs</code> mở <code>frmChinh</code>.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB XÓA -->
+    <div id="tab-xoa" class="tab-panel">
+      <div class="flow">
+        <div class="flow-step">
+          <span class="layer-tag">1. GUI</span>
+          <div><code>btnXoa_Click</code>: Lấy <code>MaND</code> đang chọn bằng <code>TienIch.LayMaDangChon</code>, hỏi xác nhận bằng <code>TienIch.Hoi(...)</code>.</div>
+        </div>
+        <div class="flow-step">
+          <span class="layer-tag bus">2. BUS</span>
+          <div><code>NguoiDungBUS.Xoa(maND)</code>: Chặn không cho tự xóa chính tài khoản đang đăng nhập (<code>PhienLamViec.GiaoVien.MaND == maND</code>).</div>
+        </div>
+        <div class="flow-step">
+          <span class="layer-tag dal">3. DAL &amp; SQL</span>
+          <div><code>_dal.Xoa(maND)</code> gọi <code>sp_NguoiDung_Xoa</code>: kiểm tra không cho xóa tài khoản Quản trị hoạt động cuối cùng, sau đó <code>DELETE FROM NguoiDung WHERE MaND = @MaND</code>.</div>
+        </div>
+        <div class="flow-step">
+          <span class="layer-tag">4. GUI</span>
+          <div>Gọi <code>NapLuoi()</code>, <code>XoaTrang()</code> và báo "Đã xóa tài khoản."</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB TÌM -->
+    <div id="tab-tim" class="tab-panel">
+      <div class="flow">
+        <div class="flow-step">
+          <span class="layer-tag">1. GUI</span>
+          <div><code>btnTim_Click</code> gọi <code>NapLuoi(txtTimKiem.Text)</code>.</div>
+        </div>
+        <div class="flow-step">
+          <span class="layer-tag bus">2. BUS → SQL</span>
+          <div><code>_bus.DanhSach()</code> → <code>_dal.DanhSach()</code> → <code>sp_NguoiDung_DanhSach</code> lấy toàn bộ danh sách tài khoản vào <code>DataTable _nguon</code>.</div>
+        </div>
+        <div class="flow-step">
+          <span class="layer-tag">3. GUI</span>
+          <div>Tạo <code>DataView</code> từ <code>_nguon.DefaultView</code>, lọc bằng <code>RowFilter = "TenDangNhap LIKE '%...%' OR HoTen LIKE '%...%'"</code> (có xử lý escape dấu nháy đơn) rồi gán cho <code>dgvTaiKhoan.DataSource</code>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MỤC 4 -->
+  <section id="muc4">
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <h2>Code Thêm Trường Mới Liên Kết Khóa Ngoại Tới Bảng Khác Trong CSDL</h2>
+    </div>
+
+    <div class="warn-box">
+      <strong>Đề bài mẫu:</strong> Thêm trường <strong>Môn phụ trách (<code>MaMon</code>)</strong> vào bảng <code>NguoiDung</code>, liên kết khóa ngoại (<code>FOREIGN KEY</code>) tới bảng <code>MonHoc(MaMon)</code>. (Cho phép <code>NULL</code> vì tài khoản Quản trị có thể không phụ trách môn nào).
+    </div>
+
+    <div class="speak-box">
+      <div class="speak-label">Cách trình bày miệng trước khi gõ code</div>
+      "Để thêm trường mới có khóa ngoại vào chức năng của em, em làm lần lượt theo 4 tầng từ dưới lên:<br>
+      1. <strong>CSDL</strong>: Thêm cột <code>MaMon INT NULL</code> và <code>FOREIGN KEY</code> tới <code>MonHoc(MaMon)</code>, sửa 3 Stored Procedure (<code>DanhSach</code>, <code>Them</code>, <code>Sua</code>).<br>
+      2. <strong>DTO</strong>: Thêm thuộc tính <code>public int? MaMon { get; set; }</code>.<br>
+      3. <strong>DAL</strong>: Truyền thêm tham số <code>@MaMon</code> (chuyển <code>null</code> thành <code>DBNull.Value</code>).<br>
+      4. <strong>GUI</strong>: Thêm <code>ComboBox cboMonHoc</code> lên <code>frmTaiKhoan</code>, nạp từ <code>MonHocBUS</code>, hiện tên môn lên lưới và lấy giá trị khi bấm Lưu."
+    </div>
+
+    <h3>Bước 1: Sửa SQL Server (Chạy trong SSMS trên DB <code>QuanLyThiTracNghiem_N8</code>)</h3>
+    <div class="code-wrap">
+      <div class="code-head">
+        <span>SQL Script — Thêm cột khóa ngoại &amp; cập nhật 3 Stored Procedure</span>
+        <button class="copy-btn" onclick="copyCode(this)">Copy SQL</button>
+      </div>
+      <pre><code>ALTER TABLE NguoiDung ADD MaMon INT NULL;
+ALTER TABLE NguoiDung ADD CONSTRAINT FK_NguoiDung_MonHoc
+    FOREIGN KEY (MaMon) REFERENCES MonHoc(MaMon);
+GO
+
+ALTER PROCEDURE sp_NguoiDung_DanhSach
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT nd.MaND, nd.TenDangNhap, nd.HoTen, nd.VaiTro, nd.TrangThai,
+           nd.MaMon, mh.TenMon
+    FROM   NguoiDung nd
+    LEFT JOIN MonHoc mh ON nd.MaMon = mh.MaMon
+    ORDER BY nd.MaND;
+END
+GO
+
+ALTER PROCEDURE sp_NguoiDung_Them
+    @TenDangNhap NVARCHAR(50),
+    @MatKhau     NVARCHAR(100),
+    @HoTen       NVARCHAR(100),
+    @VaiTro      NVARCHAR(20),
+    @MaMon       INT = NULL,
+    @MaMoi       INT OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF EXISTS (SELECT 1 FROM NguoiDung WHERE TenDangNhap = @TenDangNhap)
+        THROW 51000, N'Tên đăng nhập này đã có người dùng.', 1;
+
+    INSERT INTO NguoiDung (TenDangNhap, MatKhau, HoTen, VaiTro, MaMon)
+    VALUES (@TenDangNhap, @MatKhau, @HoTen, @VaiTro, @MaMon);
+
+    SET @MaMoi = SCOPE_IDENTITY();
+END
+GO
+
+ALTER PROCEDURE sp_NguoiDung_Sua
+    @MaND      INT,
+    @HoTen     NVARCHAR(100),
+    @VaiTro    NVARCHAR(20),
+    @TrangThai BIT,
+    @MaMon     INT = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF NOT EXISTS (SELECT 1 FROM NguoiDung WHERE MaND = @MaND)
+        THROW 51001, N'Không tìm thấy tài khoản cần sửa.', 1;
+
+    IF @VaiTro &lt;&gt; N'Quản trị' OR @TrangThai = 0
+    BEGIN
+        IF NOT EXISTS (SELECT 1 FROM NguoiDung
+                       WHERE MaND &lt;&gt; @MaND AND VaiTro = N'Quản trị' AND TrangThai = 1)
+            THROW 51002, N'Phải còn ít nhất một tài khoản quản trị đang hoạt động.', 1;
+    END
+
+    UPDATE NguoiDung
+    SET    HoTen = @HoTen, VaiTro = @VaiTro, TrangThai = @TrangThai, MaMon = @MaMon
+    WHERE  MaND = @MaND;
+END
+GO</code></pre>
+    </div>
+
+    <h3>Bước 2: Sửa DTO (<code>DTO/NguoiDungDTO.cs</code>)</h3>
+    <div class="code-wrap">
+      <div class="code-head">
+        <span>C# — Thêm thuộc tính MaMon</span>
+        <button class="copy-btn" onclick="copyCode(this)">Copy C#</button>
+      </div>
+      <pre><code>public int? MaMon { get; set; }</code></pre>
+    </div>
+
+    <h3>Bước 3: Sửa DAL (<code>DAL/NguoiDungDAL.cs</code>)</h3>
+    <div class="code-wrap">
+      <div class="code-head">
+        <span>C# — Truyền thêm @MaMon trong Them() và Sua() (nhớ thêm using System;)</span>
+        <button class="copy-btn" onclick="copyCode(this)">Copy C#</button>
+      </div>
+      <pre><code>// Trong Them(NguoiDungDTO nd) và Sua(NguoiDungDTO nd), thêm dòng tham số này:
+Database.ThamSo("@MaMon", (object)nd.MaMon ?? DBNull.Value)</code></pre>
+    </div>
+
+    <h3>Bước 4: Sửa GUI (<code>GUI/frmTaiKhoan.cs</code> + Designer)</h3>
+    <p>Trên Designer của <code>frmTaiKhoan</code>, kéo thêm 1 <code>Label</code> (<code>lblMonHoc</code>: "Môn phụ trách:") và 1 <code>ComboBox</code> (<code>cboMonHoc</code>, <code>DropDownStyle = DropDownList</code>). Sau đó cập nhật <code>frmTaiKhoan.cs</code>:</p>
+    <div class="code-wrap">
+      <div class="code-head">
+        <span>C# — Các đoạn thêm vào frmTaiKhoan.cs</span>
+        <button class="copy-btn" onclick="copyCode(this)">Copy C#</button>
+      </div>
+      <pre><code>// 1. Trong frmTaiKhoan_Load (trước NapLuoi()):
+DataTable dtMon = new MonHocBUS().DanhSach(true);
+DataRow dongTrong = dtMon.NewRow();
+dongTrong["MaMon"] = DBNull.Value;
+dongTrong["TenMon"] = "-- Không chọn --";
+dtMon.Rows.InsertAt(dongTrong, 0);
+
+cboMonHoc.DataSource = dtMon;
+cboMonHoc.DisplayMember = "TenMon";
+cboMonHoc.ValueMember = "MaMon";
+
+// 2. Trong ChuyenSangDoiMatKhau():
+lblMonHoc.Visible = false;
+cboMonHoc.Visible = false;
+
+// 3. Trong DinhDangLuoi():
+dgvTaiKhoan.Columns["MaMon"].Visible = false;
+dgvTaiKhoan.Columns["TenMon"].HeaderText = "Môn phụ trách";
+dgvTaiKhoan.Columns["TenMon"].Width = 160;
+
+// 4. Trong dgvTaiKhoan_SelectionChanged:
+object maMon = d.Cells["MaMon"].Value;
+cboMonHoc.SelectedValue = (maMon == null || maMon == DBNull.Value) ? DBNull.Value : maMon;
+
+// 5. Trong XoaTrang():
+if (cboMonHoc.Items.Count &gt; 0) cboMonHoc.SelectedIndex = 0;
+
+// 6. Trong btnLuu_Click khi khởi tạo NguoiDungDTO nd:
+MaMon = (cboMonHoc.SelectedValue == null || cboMonHoc.SelectedValue == DBNull.Value)
+        ? (int?)null
+        : Convert.ToInt32(cboMonHoc.SelectedValue)</code></pre>
+    </div>
+  </section>
+
+  <!-- MỤC 5 -->
+  <section id="muc5">
+    <div class="sec-head">
+      <div class="sec-num">5</div>
+      <h2>Hình Ảnh Minh Họa Phần Nguyễn Duy Hùng (Bấm Vào Ảnh Để Phóng To)</h2>
+    </div>
+    <p>Các ảnh chụp màn hình và sơ đồ trực tiếp liên quan đến phần của Nguyễn Duy Hùng lấy từ thư mục <code>Code/AnhChup</code>:</p>
+
+    <div class="gallery">
+      <div class="img-card" onclick="openLightbox(this)">
+        <img src="15.IT09.064.N8_EHOU_nhom8_de8/Code/AnhChup/SoDo_UseCase.png" alt="Biểu đồ Use Case tổng quát" />
+        <div class="img-cap">Biểu đồ Use Case tổng quát<span>STT 2 — Phần phân tích thiết kế của Nguyễn Duy Hùng</span></div>
+      </div>
+      <div class="img-card" onclick="openLightbox(this)">
+        <img src="15.IT09.064.N8_EHOU_nhom8_de8/Code/AnhChup/Hung_01_DangNhap.png" alt="Màn hình đăng nhập Giáo viên" />
+        <div class="img-cap">1. Màn hình Đăng nhập (admin / admin123)<span>frmDangNhap.cs — Chụp trực tiếp khi chạy ứng dụng</span></div>
+      </div>
+      <div class="img-card" onclick="openLightbox(this)">
+        <img src="15.IT09.064.N8_EHOU_nhom8_de8/Code/AnhChup/Hung_02_ManHinhChinh.png" alt="Màn hình chính MDI" />
+        <div class="img-cap">2. Màn hình chính (MDI) &amp; Phân quyền<span>frmChinh.cs — Hiển thị tên Nguyễn Duy Hùng (Quản trị)</span></div>
+      </div>
+      <div class="img-card" onclick="openLightbox(this)">
+        <img src="15.IT09.064.N8_EHOU_nhom8_de8/Code/AnhChup/Hung_03_QuanLyTaiKhoan.png" alt="Form Quản lý tài khoản" />
+        <div class="img-cap">3. Quản lý tài khoản (Ctrl+U)<span>frmTaiKhoan.cs — Danh sách 5 tài khoản &amp; chế độ xem/sửa</span></div>
+      </div>
+      <div class="img-card" onclick="openLightbox(this)">
+        <img src="15.IT09.064.N8_EHOU_nhom8_de8/Code/AnhChup/Hung_04_ThemTaiKhoan.png" alt="Thêm mới tài khoản" />
+        <div class="img-cap">4. Chế độ Thêm mới tài khoản (F3)<span>frmTaiKhoan.cs — Nhập thông tin mới &amp; bấm Thêm mới (F2)</span></div>
+      </div>
+      <div class="img-card" onclick="openLightbox(this)">
+        <img src="15.IT09.064.N8_EHOU_nhom8_de8/Code/AnhChup/SoDo_KienTruc.png" alt="Sơ đồ kiến trúc 3 lớp" />
+        <div class="img-cap">Sơ đồ kiến trúc 3 lớp (GUI - BUS - DAL)<span>Dùng để giải thích luồng chạy của Button</span></div>
+      </div>
+      <div class="img-card" onclick="openLightbox(this)">
+        <img src="15.IT09.064.N8_EHOU_nhom8_de8/Code/AnhChup/SoDo_CSDL.png" alt="Sơ đồ cơ sở dữ liệu" />
+        <div class="img-cap">Sơ đồ cơ sở dữ liệu (10 bảng)<span>Xem bảng NguoiDung và liên kết sang MonHoc</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-actions">
+    <div class="lightbox-nav">
+      <button class="lightbox-nav-btn" onclick="stepSlide(-1)">← Trước</button>
+      <span id="lightbox-counter" class="lightbox-counter"></span>
+      <button class="lightbox-nav-btn" onclick="stepSlide(1)">Tiếp →</button>
+    </div>
+    <div class="lightbox-right-actions">
+      <button class="lightbox-fs" onclick="toggleFullscreen(document.getElementById('lightbox'))">⛶ Toàn màn hình</button>
+      <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+    </div>
+  </div>
+  <div id="lightbox-body" class="lightbox-body">
+    <div class="lightbox-media">
+      <img id="lightbox-img" src="" alt="" />
+      <div id="lightbox-cap" class="lightbox-cap"></div>
+    </div>
+    <div id="lightbox-notes" class="lightbox-notes"></div>
+  </div>
+</div>
+
+<script>
+  let _slides = [];
+  let _slideIdx = 0;
+
+  function openTab(evt, tabId) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    evt.currentTarget.classList.add('active');
+    document.getElementById(tabId).classList.add('active');
+  }
+
+  function copyCode(btn) {
+    const code = btn.closest('.code-wrap').querySelector('pre').innerText;
+    navigator.clipboard.writeText(code).then(() => {
+      const old = btn.textContent;
+      btn.textContent = 'Đã copy!';
+      setTimeout(() => btn.textContent = old, 1500);
+    });
+  }
+
+  function renderSlide(idx) {
+    if (!_slides.length) return;
+    _slideIdx = (idx + _slides.length) % _slides.length;
+    const s = _slides[_slideIdx];
+    document.getElementById('lightbox-img').src = s.src;
+    document.getElementById('lightbox-cap').textContent = s.cap;
+    document.getElementById('lightbox-notes').innerHTML = s.notesHtml;
+    document.getElementById('lightbox-counter').textContent = (_slideIdx + 1) + ' / ' + _slides.length;
+    document.getElementById('lightbox').classList.add('open');
+  }
+
+  function stepSlide(delta) {
+    renderSlide(_slideIdx + delta);
+  }
+
+  function openLightbox(card) {
+    const allCards = Array.from(document.querySelectorAll('.img-card'));
+    _slides = allCards.map(c => ({
+      src: c.querySelector('img').src,
+      cap: c.querySelector('.img-cap').innerText,
+      notesHtml: '<h3>' + c.querySelector('.img-cap').childNodes[0].textContent + '</h3>' +
+                 '<p style="color:var(--muted)">' + (c.querySelector('.img-cap span')?.textContent || '') + '</p>'
+    }));
+    renderSlide(allCards.indexOf(card));
+  }
+
+  function openLightboxImg(box) {
+    const allBoxes = Array.from(document.querySelectorAll('.demo-img-box'));
+    _slides = allBoxes.map(b => {
+      const card = b.closest('.demo-card');
+      const notesClone = card.children[0].cloneNode(true);
+      return {
+        src: b.querySelector('img').src,
+        cap: b.querySelector('.demo-img-cap').innerText,
+        notesHtml: notesClone.innerHTML
+      };
+    });
+    renderSlide(allBoxes.indexOf(box));
+  }
+
+  function closeLightbox(e) {
+    if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+      document.getElementById('lightbox').classList.remove('open');
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  function toggleFullscreen(el) {
+    const target = el || document.documentElement;
+    if (!document.fullscreenElement) {
+      target.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    const lb = document.getElementById('lightbox');
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') {
+      lb.classList.remove('open');
+    } else if (e.key === 'ArrowRight') {
+      stepSlide(1);
+    } else if (e.key === 'ArrowLeft') {
+      stepSlide(-1);
+    }
+  });
+
+  // Hỗ trợ vuốt trái/phải trên điện thoại trong chế độ xem toàn màn hình
+  let _touchX = 0;
+  document.getElementById('lightbox').addEventListener('touchstart', (e) => {
+    _touchX = e.changedTouches[0].screenX;
+  }, { passive: true });
+  document.getElementById('lightbox').addEventListener('touchend', (e) => {
+    const diff = e.changedTouches[0].screenX - _touchX;
+    if (Math.abs(diff) > 55) {
+      stepSlide(diff < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+</script>
+</body>
+</html>
